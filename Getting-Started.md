@@ -15,10 +15,7 @@ Clone NCAR/MOM6-cases git repository as follows:
 ``` 
 $ git clone --recursive https://github.com/NCAR/MOM6-cases.git
 ```
-
-In the rest of this wiki, your local NCAR/MOM6 clone directory will be referred to as ```$MOM6-cases/```
-
-Note that the option ```--recursive``` is to clone the submodules simultaneously.
+Note that the option ```--recursive``` is to clone the submodules simultaneously. In the rest of this wiki, your local NCAR/MOM6 clone directory will be referred to as ```$MOM6-cases/```
 
 ## Setting up the compiler environment
 
@@ -76,7 +73,7 @@ $ ../../../../src/mkmf/bin/mkmf -t ../../../../src/mkmf/templates/cheyenne-intel
 
 Build FMS (libfms.a):
 ```
-make NETCDF=3 REPRO=1 libfms.a -j
+$ make NETCDF=3 REPRO=1 libfms.a -j
 ```
 
 ### Compiling MOM6 in ocean-only mode:
@@ -87,13 +84,13 @@ $ cd $MOM6-cases/
 $ mkdir -p build/intel/ocean_only/repro/
 $ cd build/intel/ocean_only/repro/
 $ rm -f path_names
-$ ../../../../src/mkmf/bin/list_paths ./ ../../../../src/MOM6/{config_src/dynamic,config_src/solo_driver,src/{*,*/*}}
+$ ../../../../src/mkmf/bin/list_paths ./ ../../../../src/MOM6/{config_src/dynamic,config_src/solo_driver,src/{*,*/*}}/
 $ ../../../../src/mkmf/bin/mkmf -t ../../../../src/mkmf/templates/cheyenne-intel.mk -o '-I../../shared/repro' -p MOM6 -l '-L../../shared/repro -lfms' -c '-Duse_libMPI -Duse_netCDF -DSPMD' path_names
 ```
 
 Finally, compile NCAR/MOM6:
 ```
-make NETCDF=3 REPRO=1 MOM6 -j
+$ make NETCDF=3 REPRO=1 MOM6 -j
 ```
 
 
