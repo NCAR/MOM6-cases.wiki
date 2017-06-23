@@ -32,9 +32,9 @@ The general workflow of collaborating on this repository is as follows:
 * Make changes in your local repository.
 * Commit and push the changes to your remote repository ([YOUR-USERNAME]/MOM6-cases). For example: 
   ```
-  git add * .                     # or, change * with specific files you want to commit
+  git add *                      # or, change * with specific files you want to commit
   git commit -m "Your comment.."
-  git push                        # Push your changes to your remote repo
+  git push                       # Push your changes to your remote repo
   ```
 
 ## 3. Fork the repo:
