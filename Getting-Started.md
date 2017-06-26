@@ -13,7 +13,7 @@ The steps of running MOM6 cases:
 Clone NCAR/MOM6-cases git repository as follows:
 
 ``` 
-$ git clone --recursive https://github.com/NCAR/MOM6-cases.git
+git clone --recursive https://github.com/NCAR/MOM6-cases.git
 ```
 Note that the option ```--recursive``` is to clone the submodules simultaneously. In the rest of this wiki, your local NCAR/MOM6 clone directory will be referred to as ```$MOM6-cases/```
 
@@ -24,11 +24,11 @@ Note that the option ```--recursive``` is to clone the submodules simultaneously
 Load the modules as follows:
 
 ```
-$ module load ncarenv
-$ module load intel
-$ module load netcdf
-$ module load ncarcompilers
-$ module load mpt/2.15f
+module load ncarenv
+module load intel
+module load netcdf
+module load ncarcompilers
+module load mpt/2.15f
 ```
 
 To automate this step, see section [Cheyenne Compiler Environment](Cheyenne-compiler-environment)
@@ -63,44 +63,64 @@ Before compiling MOM6, compile the FMS shared code.
 First, generate the makefile for FMS. In the MOM6-cases/ directory:
 
 ```
-$ cd $MOM6-cases/
-$ mkdir -p build/intel/shared/repro/
-$ cd build/intel/shared/repro/
-$ rm -f path_names
-$ ../../../../src/mkmf/bin/list_paths ../../../../src/FMS
-$ ../../../../src/mkmf/bin/mkmf -t ../../../../src/mkmf/templates/cheyenne-intel.mk -p libfms.a -c "-Duse_libMPI -Duse_netCDF -DSPMD" path_names
+cd $MOM6-cases/
+mkdir -p build/intel/shared/repro/
+cd build/intel/shared/repro/
+rm -f path_names
+../../../../src/mkmf/bin/list_paths ../../../../src/FMS
+../../../../src/mkmf/bin/mkmf -t ../../../../src/mkmf/templates/cheyenne-intel.mk -p libfms.a -c "-Duse_libMPI -Duse_netCDF -DSPMD" path_names
 ```
 
 Build FMS (libfms.a):
 ```
-$ make NETCDF=3 REPRO=1 libfms.a -j
+make NETCDF=3 REPRO=1 libfms.a -j
 ```
 
 ### Compiling MOM6 in ocean-only mode:
 
 With the FMS library compiled, generate the makefile for NCAR/MOM6:
 ```
-$ cd $MOM6-cases/
-$ mkdir -p build/intel/ocean_only/repro/
-$ cd build/intel/ocean_only/repro/
-$ rm -f path_names
-$ ../../../../src/mkmf/bin/list_paths ./ ../../../../src/MOM6/{config_src/dynamic,config_src/solo_driver,src/{*,*/*}}/
-$ ../../../../src/mkmf/bin/mkmf -t ../../../../src/mkmf/templates/cheyenne-intel.mk -o '-I../../shared/repro' -p MOM6 -l '-L../../shared/repro -lfms' -c '-Duse_libMPI -Duse_netCDF -DSPMD' path_names
+cd $MOM6-cases/
+mkdir -p build/intel/ocean_only/repro/
+cd build/intel/ocean_only/repro/
+rm -f path_names
+../../../../src/mkmf/bin/list_paths ./ ../../../../src/MOM6/{config_src/dynamic,config_src/solo_driver,src/{*,*/*}}/
+../../../../src/mkmf/bin/mkmf -t ../../../../src/mkmf/templates/cheyenne-intel.mk -o '-I../../shared/repro' -p MOM6 -l '-L../../shared/repro -lfms' -c '-Duse_libMPI -Duse_netCDF -DSPMD' path_names
 ```
 
 Finally, compile NCAR/MOM6:
 ```
-$ make NETCDF=3 REPRO=1 MOM6 -j
+make NETCDF=3 REPRO=1 MOM6 -j
 ```
 
-
-
-
-
-
-
 ## Running cases
-TODO
+### On cheyenne:
+
+1. First, compile FMS and MOM6. (see above)
+2. Create a batch script to submit the job. 
+    * For more details on submitting jobs on Cheyenne, see https://www2.cisl.ucar.edu/resources/computational-systems/cheyenne/running-jobs/submitting-jobs-pbs 
+    * An example batch script to run double_gyre:
+    ```
+    #!/bin/bash
+    ### Job Name
+    #PBS -N double_gyre
+    #PBS -A [YOUR-PROJECT-CODE]
+    #PBS -l walltime=00:01:00
+    #PBS -q regular
+    #PBS -j oe
+    ### Select 1 node with 36 CPUs 
+    #PBS -l select=1:ncpus=36:mpiprocs=36
+    ### Send email on abort and end
+    #PBS -m ae
+    #PBS -M [YOUR-EMAIL-ADDRESS]
+
+    ### Run the executable
+    mpiexec_mpt dplace -s 1 ../../build/intel/ocean_only/repro/MOM6
+    ```
+3. Submit your job through PBS Pro workload management system. For example:
+    ```
+    qsub script_name
+    ```
 
 
 
