@@ -9,7 +9,7 @@
 #### 2.1. Update CIME: 
 Get the latest version of CIME and switch to ```altuntas/mom6``` branch:
 ```
-cd $CESMROOT .
+cp $CESMROOT .
 rm -rf cime
 git clone https://github.com/ESMCI/cime.git
 cd cime
