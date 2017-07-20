@@ -39,8 +39,24 @@ export PROJECT=XXXXXX
   - Execute ```create_newcase``` script as follows:
 ```
 cd $CESMROOT/cime/scripts
-./create_newcase --case cmom4 --compset CMOM --res T62_g16 --run-unsupported
+./create_newcase --case [YOUR-CASE-NAME] --compset CMOM --res T62_g16 --run-unsupported
 ```
+[YOUR-CASE-NAME] may be any arbitrary name. An example case name that follows the CESM naming convention: ```cmom.e20.CMOM.T62_g16.001``` 
+
+- Setup and build the case:
+```
+cd $CASEROOT
+./case.setup
+./case.build
+```
+
+- Set the job wallclock time and submit the job:
+```
+./xmlchange JOB_WALLCLOCK_TIME=00:05:00
+./case.submit
+```
+
+Change 
 
 For detail instructions, see [CIME Documentation](http://esmci.github.io/cime/users_guide/create-a-case.html).
 
