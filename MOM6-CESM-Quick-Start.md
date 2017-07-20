@@ -7,7 +7,7 @@
 ## 2. Update the repositories
 
 #### 2.1. Update CIME: 
-Get the latest version of CIME and switch to ```altuntas/mom6``` branch
+Get the latest version of CIME and switch to ```altuntas/mom6``` branch:
 ```
 cd $CESMROOT .
 rm -rf cime
