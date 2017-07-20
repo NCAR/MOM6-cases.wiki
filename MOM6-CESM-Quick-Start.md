@@ -54,7 +54,7 @@ cd $CESM_SRC_DIR/cime/scripts
 
 - Setup and build the case:
 ```
-cd $CASEROOT
+cd [YOUR-CASE-NAME]
 ./case.setup
 ./case.build
 ```
@@ -62,6 +62,16 @@ cd $CASEROOT
 - Set the job wallclock time and submit the job:
 ```
 ./xmlchange JOB_WALLCLOCK_TIME=00:05:00
+```
+- Copy the input files :
+
+   ***On Cheyenne:***
+```
+cp -r /glade/scratch/altuntas/cmom_inputs/* glade/scratch/[YOUR-USER-NAME]/[YOUR-CASE-NAME]/run/
+```
+
+- Submit the case:
+```
 ./case.submit
 ```
 
