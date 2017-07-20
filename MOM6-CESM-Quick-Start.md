@@ -1,0 +1,51 @@
+
+
+## 1. Check out CESM
+ - Visit: 
+[http://www.cesm.ucar.edu/models/register/register.html](http://www.cesm.ucar.edu/models/register/register.html)
+
+## 2. Update the repositories
+
+#### 2.1. Update CIME: 
+Get the latest version of CIME and switch to ```altuntas/mom6``` branch
+```
+cd $CESMROOT .
+rm -rf cime
+git clone https://github.com/ESMCI/cime.git
+cd cime
+git checkout altuntas/mom6
+```
+#### 2.2. Get MOM6-cases: ($CESMROOT/components/mom):
+Clone ```NCAR/MOM6-cases``` in ```$CESMROOT/components```, rename it ```mom``` and switch to ```dev/cesm``` branch. (**For developers:** Fork ```NCAR/MOM6-cases``` and clone your copy instead. Test and commit your changes and submit a pull request.)
+```
+cd $CESMROOT/components
+git clone --recursive https://github.com/alperaltuntas/MOM6-cases.git mom
+cd mom
+git checkout dev/cesm
+```
+#### 2.3. Update MOM6: ($CESMROOT/components/mom/src/MOM6):
+MOM6 is a submodule of MOM6-cases. CD to MOM6 directory and check out dev/ncar branch as follows. (**For developers:** Fork ```NCAR/MOM6``` and replace $CESMROOT/components/mom/src/MOM6 with the clone of your repo. Test and commit your changes and submit a pull request.)
+```
+cd $CESMROOT/components/mom/src/MOM6
+git checkout dev/ncar
+```
+## 3. Create a case:
+
+- Make sure to set your Project ID as an environment variable. For bash, for instance:
+```      
+export PROJECT=XXXXXX
+```
+
+  - Execute ```create_newcase``` script as follows:
+```
+cd $CESMROOT/cime/scripts
+./create_newcase --case cmom4 --compset CMOM --res T62_g16 --run-unsupported
+```
+
+For detail instructions, see [CIME Documentation](http://esmci.github.io/cime/users_guide/create-a-case.html).
+
+
+
+
+
+    
