@@ -67,7 +67,7 @@ cd [YOUR-CASE-NAME]
 
    ***On Cheyenne:***
 ```
-cp -r /glade/scratch/altuntas/cmom_inputs/* glade/scratch/[YOUR-USER-NAME]/[YOUR-CASE-NAME]/run/
+cp -r /glade/scratch/altuntas/cmom_inputs/* /glade/scratch/[YOUR-USER-NAME]/[YOUR-CASE-NAME]/run/
 ```
 
 - Submit the case:
