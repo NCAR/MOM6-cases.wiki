@@ -19,10 +19,15 @@ git checkout altuntas/mom6
 Clone ```NCAR/MOM6-cases``` in ```$CESMROOT/components```, rename it ```mom``` and switch to ```dev/cesm``` branch. (**For developers:** Fork ```NCAR/MOM6-cases``` and clone your copy instead. Test and commit your changes and submit a pull request.)
 ```
 cd $CESMROOT/components
-git clone --recursive https://github.com/alperaltuntas/MOM6-cases.git mom
+git clone --recursive https://github.com/NCAR/MOM6-cases.git mom
 cd mom
 git checkout dev/cesm
 ```
+
+**If you are on hobart:** Change line 82 in ```$CESMROOT/components/mom/cime_config/buildlib``` as follows:
+
+    os.path.join(srcroot,"components","mom","src","mkmf","templates","hobart-mpi.mk")
+
 #### 2.3. Update MOM6: ($CESMROOT/components/mom/src/MOM6):
 MOM6 is a submodule of MOM6-cases. CD to MOM6 directory and check out dev/ncar branch as follows. (**For developers:** Fork ```NCAR/MOM6``` and replace $CESMROOT/components/mom/src/MOM6 with the clone of your repo. Test and commit your changes and submit a pull request.)
 ```
@@ -41,7 +46,8 @@ export PROJECT=XXXXXX
 cd $CESMROOT/cime/scripts
 ./create_newcase --case [YOUR-CASE-NAME] --compset CMOM --res T62_g16 --run-unsupported
 ```
-[YOUR-CASE-NAME] may be any arbitrary name. An example case name that follows the CESM naming convention: ```cmom.e20.CMOM.T62_g16.001``` 
+[YOUR-CASE-NAME] may be any arbitrary name. An example case name that follows the [CESM Naming Convention](http://www.cesm.ucar.edu/models/cesm2.0/cesm/casename_conventions_cesm.html): ```cmom.e20.CMOM.T62_g16.001``` 
+
 
 - Setup and build the case:
 ```
@@ -55,8 +61,6 @@ cd $CASEROOT
 ./xmlchange JOB_WALLCLOCK_TIME=00:05:00
 ./case.submit
 ```
-
-Change 
 
 For detail instructions, see [CIME Documentation](http://esmci.github.io/cime/users_guide/create-a-case.html).
 
