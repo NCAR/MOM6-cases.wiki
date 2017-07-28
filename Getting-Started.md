@@ -33,11 +33,20 @@ module load mpt/2.15f
 
 To automate this step, see section [Cheyenne Compiler Environment](Cheyenne-compiler-environment)
 
+### Hobart & Intel compiler:
+
+Load the following module:
+
+```
+module load compiler/intel/default
+```
 
 ### Other machines and compilers
    see [NOAA-GFDL wiki](https://github.com/NOAA-GFDL/MOM6-examples/wiki/Getting-started#setting-up-the-compile-environment)
 
 ## Compiling cases
+
+### 1) Cheyenne
 
 ### Overview
 
@@ -93,8 +102,12 @@ Finally, compile NCAR/MOM6:
 make NETCDF=3 REPRO=1 MOM6 -j
 ```
 
+### 2) Hobart
+
+Repeat the steps above but replace "cheyenne-intel.mk" to "hobart-mpi.mk"
+
 ## Running cases
-### On cheyenne:
+### On Cheyenne:
 
 1. First, compile FMS and MOM6. (see above)
 2. Create a batch script to submit the job. 
@@ -116,6 +129,35 @@ make NETCDF=3 REPRO=1 MOM6 -j
 
     ### Run the executable
     mpiexec_mpt dplace -s 1 ../../build/intel/ocean_only/repro/MOM6
+    ```
+3. Submit your job through PBS Pro workload management system. For example:
+    ```
+    qsub script_name
+    ```
+
+### On Hobart:
+
+1. First, compile FMS and MOM6. (see above)
+2. Create a batch script to submit the job. 
+    * For more details on submitting jobs on Hobart, see http://www.cgd.ucar.edu/systems/documentation/faqs/computing/CGD_Cluster.html
+    * An example batch script to run double_gyre:
+    ```
+    #!/bin/tcsh
+    ### Job Name
+    #PBS -N double_gyre
+    #PBS -l walltime=00:05:00
+    #PBS -q short
+    ### Select 1 nodes with 32 CPUs 
+    #PBS -l nodes=1:ppn=32
+    ### Send email on abort, begin and end
+    #PBS -m abe
+
+    ### Load correct environment 
+    source ~/MOM6-cases/build/intel/env
+
+    ### Run the executable
+    mpirun -np 32 ~/MOM6-cases/build/intel/ocean_only/repro/MOM6
+
     ```
 3. Submit your job through PBS Pro workload management system. For example:
     ```
