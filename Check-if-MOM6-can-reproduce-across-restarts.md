@@ -13,7 +13,7 @@ Run the following commands on your $CASEROOT:
 ./xmlchange DEBUG=TRUE
 ./xmlchange DOUT_S=FALSE
 ```
-This will run the model for 2 days and save a restart file every day. Although not always necessary, it is a good ideal to set DEBUG=TRUE in case you also need to turn on this option in MOM6 (see below).
+This will run the model for 2 days and save a restart file every day. Although not always necessary, it is a good ideal to set DEBUG=TRUE in case you also need to turn on this option in MOM6 (see [#6](https://github.com/NCAR/MOM6-cases/wiki/Check-if-MOM6-can-reproduce-across-restarts#6-if-the-case-does-not-reproduce-across-restarts)).
 
 ### 3) COLD run
 Submit the COLD run:
