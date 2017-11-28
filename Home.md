@@ -13,7 +13,7 @@ MOM6 is the provisional ocean component of CESM3, a future version of NCAR's glo
 ### MOM6 & CIME:
 
 * [Quick Start](https://github.com/NCAR/MOM6-cases/wiki/MOM6-CESM-Quick-Start)
-
+* [Check if model can reproduce across restarts](https://github.com/NCAR/MOM6-cases/wiki/Check-if-model-can-reproduce-across-restarts)
 
 ### Developers Guide
 * [Contributing to this repo](https://github.com/NCAR/MOM6-cases/wiki/Contributing)
