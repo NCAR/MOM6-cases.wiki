@@ -7,7 +7,7 @@
   Users outside NCAR should visit the following web page to get help checking out CESM: 
 [http://www.cesm.ucar.edu/models/register/register.html](http://www.cesm.ucar.edu/models/register/register.html)
 
-- CD to your copy of CESM:
+- CD to your new local copy of CESM:
   ```
   cd cesm2_0_beta06
   ```
@@ -21,7 +21,7 @@ In the remainder of this wiki page, ```$CESM_SRC_DIR``` refers to the path of yo
 ## 2. Update the components of CESM for MOM6:
 
 #### 2.1. Update CIME: 
-Get the latest version of CIME and switch to ```altuntas/mom6``` branch:
+Clone the latest version of CIME and switch to ```altuntas/mom6``` branch:
 
 ```
 cd $CESM_SRC_DIR
@@ -44,14 +44,14 @@ git checkout dev/cesm
     os.path.join(srcroot,"components","mom","src","mkmf","templates","hobart-mpi.mk")
 
 #### 2.3. Update MOM6: ($CESM_SRC_DIR/components/mom/src/MOM6):
-MOM6 repository is a submodule within the MOM6-cases repository. CD to MOM6 directory and check out dev/ncar branch as follows. (**For developers:** Fork ```NCAR/MOM6``` and replace $CESM_SRC_DIR/components/mom/src/MOM6 with the clone of your repo. Test and commit your changes and submit a pull request.)
+MOM6 repository, which contains the actual MOM6 source code, is a submodule within the MOM6-cases repository. CD to MOM6 directory and check out dev/ncar branch as follows.
 ```
 cd $CESM_SRC_DIR/components/mom/src/MOM6
 git checkout dev/ncar
 ```
 ## 3. Create a case:
 
-To test your CESM sandbox with MOM6, create and run an example case as follows. The case is 5-day C case ( active ocean, active wave, data atm, data ice, data drof) with T62_g16 resolution (based on the corresponding displaced pole POP grid.) 
+To test your CESM sandbox with MOM6, create and run an example case as follows. The case is 5-day C compset ( active ocean, active wave, data atm, data ice, data drof) with T62_g16 resolution (based on the corresponding displaced pole POP grid.) 
 
   - Execute ```create_newcase``` script as follows:
 ```
@@ -67,14 +67,14 @@ cd [YOUR-CASE-NAME]
 ./case.build
 ```
 
-- Copy the input files to the run directory as follows. (This step will soon be automated_
+- Copy the input files to the run directory as follows. (This step will soon be automated)
   - First, query your run directory as follows:
    ```
    ./xmlquery RUNDIR
    ```
-  - Then, copy the MOM6 input files (in ```/glade/p/work/altuntas/mom.input/gx1v7```) to the run directory:
+  - Then, copy the MOM6 input files to the run directory:
    ```
-   cp -r /glade/p/work/altuntas/mom.input/gx1v7/* YOUR_RUNDIR
+   cp -r /glade/p/work/altuntas/mom.input/T62_g16/* YOUR_RUNDIR
    ```
    where ```YOUR_RUNDIR``` is the directory returned by ```./xmlquery RUNDIR``` command.
    
