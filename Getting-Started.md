@@ -41,6 +41,12 @@ Load the following module:
 module load compiler/intel/default
 ```
 
+### CU Boulder - Summit 
+
+```
+module load intel/17.4 impi netcdf
+```
+
 ### Other machines and compilers
    see [NOAA-GFDL wiki](https://github.com/NOAA-GFDL/MOM6-examples/wiki/Getting-started#setting-up-the-compile-environment)
 
@@ -106,6 +112,16 @@ make NETCDF=3 REPRO=1 MOM6 -j
 
 Repeat the steps above but replace "cheyenne-intel.mk" to "hobart-mpi.mk"
 
+### 3) CU Boulder - Summit
+
+Repeat the steps above but replace "cheyenne-intel.mk" to "summit-intel.mk" 
+or simply add the following to the hobart-mpi.mk around line 78
+
+```
+CFLAGS += $(shell nc-config --cflags)
+```
+
+
 ## Running cases
 ### On Cheyenne:
 
@@ -163,6 +179,34 @@ Repeat the steps above but replace "cheyenne-intel.mk" to "hobart-mpi.mk"
     ```
     qsub script_name
     ```
+
+### On CU Boulder - Summit
+This process is similar to the two above.
+1. First, compile FMS and MOM6. (see above)
+2. Navigate to the folder of the example you want to run. Double gyre is small enough to run on a single core.
+3. Create a batch script to submit the job.
+	* For more details on submitting jobs on Summit, see https://curc.readthedocs.io/en/latest/running-jobs/batch-jobs.html
+	```
+	#!/bin/bash
+
+	#SBATCH --nodes=1
+	#SBATCH --ntasks=16
+	#SBATCH --time=00:10:00
+	#SBATCH --partition=shas-testing
+	#SBATCH --output=sample-%j.out
+
+	module purge
+
+	module load intel/17.4 impi netcdf
+	echo "== This is the scripting step! =="
+	### Run the executable
+        mpirun -np 16 ~/path/to/MOM6-cases/build/intel/ocean_only/repro/MOM6
+	echo "== End of Job =="
+	```
+3. Submit your job
+	```
+	sbatch script_name
+	```
 
 
 
